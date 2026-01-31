@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clothing Label Verification</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f8fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 50px;
+        }
+
+        .upload-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .upload-box {
+            background: #ffffff;
+            border: 2px dashed #f2a65a;
+            border-radius: 18px;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .tag {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff7ed;
+            color: #f97316;
+            font-size: 13px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px dashed #f2a65a;
+        }
+
+        .icon {
+            font-size: 40px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .upload-box h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .upload-box p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .file-name {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #059669;
+            word-break: break-all;
+        }
+
+        .verify-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 44px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .verify-btn:disabled {
+            background: #93c5fd;
+            cursor: not-allowed;
+        }
+
+        /* Prototype note */
+        .prototype-note {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Clothing Label Verification</h1>
+    <p class="subtitle">
+        Upload Digital Label Artwork and Client’s Requirements for verification
+    </p>
+
+    <div class="upload-section">
+
+        <!-- Label Artwork -->
+        <div class="upload-box">
+            <div class="tag">Label Artwork</div>
+            <div class="icon">⬆️</div>
+
+            <h3>Upload Label Artwork</h3>
+            <p>Upload PDF file. Max size: 20MB.</p>
+
+            <input type="file"
+                   id="artworkPdf"
+                   accept="application/pdf"
+                   onchange="handleUpload(this, 'artworkName')" />
+
+            <label for="artworkPdf" class="upload-btn">Upload File</label>
+            <div class="file-name" id="artworkName"></div>
+        </div>
+
+        <!-- Client Requirement -->
+        <div class="upload-box">
+            <div class="tag">Client’s Requirement</div>
+            <div class="icon">⬆️</div>
+
+            <h3>Client Requirement Document</h3>
+            <p>Upload client requirement PDF.</p>
+
+            <input type="file"
+                   id="requirementPdf"
+                   accept="application/pdf"
+                   onchange="handleUpload(this, 'requirementName')" />
+
+            <label for="requirementPdf" class="upload-btn">Upload File</label>
+            <div class="file-name" id="requirementName"></div>
+        </div>
+
+    </div>
+
+    <button class="verify-btn">
+        Verify Artwork
+    </button>
+
+    <div class="prototype-note">
+        This screen represents a prototype only and does not depict the final system.
+    </div>
+</div>
+
+<script>
+    function handleUpload(input, labelId) {
+        if (input.files.length > 0) {
+            document.getElementById(labelId).textContent = input.files[0].name;
+        }
+
+        const artworkUploaded = document.getElementById("artworkPdf").files.length > 0;
+        const requirementUploaded = document.getElementById("requirementPdf").files.length > 0;
+
+        document.getElementById("verifyBtn");
+    }
+</script>
+
+</body>
+</html>
